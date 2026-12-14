@@ -14,8 +14,7 @@ export default defineConfig({
         entryRoot: "src/lib",
         include: ["src/lib"],
         outDir: "dist",
-        insertTypesEntry: true,
-        rollupTypes: true,
+        tsconfigPath: "./tsconfig.app.json",
       }),
   ].filter(Boolean),
   build: isDemo
