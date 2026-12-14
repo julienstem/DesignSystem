@@ -4,12 +4,12 @@
   "type": "module",
   "main": "./designsystem.umd.js",
   "module": "./designsystem.es.js",
-  "types": "./index.d.ts",
+  "types": "./types/src/lib/index.d.ts",
   "exports": {
     ".": {
       "import": "./designsystem.es.js",
       "require": "./designsystem.umd.js",
-      "types": "./index.d.ts"
+      "types": "./types/src/lib/index.d.ts"
     }
   },
   "peerDependencies": {
