@@ -68,5 +68,5 @@ jobs:
         id: deployment
         uses: actions/configure-pages@v5
         with:
+          enablement: true
           static_site_generator: vite
-      - uses: actions/deploy-pages@v4
