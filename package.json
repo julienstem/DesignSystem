@@ -1,0 +1,19 @@
+{
+  "name": "designsystem",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./designsystem.umd.js",
+  "module": "./designsystem.es.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./designsystem.es.js",
+      "require": "./designsystem.umd.js",
+      "types": "./index.d.ts"
+    }
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0"
+  }
+}
