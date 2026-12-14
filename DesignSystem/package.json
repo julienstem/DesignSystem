@@ -17,7 +17,7 @@
   ],
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && tsc --project tsconfig.app.json --declaration --emitDeclarationOnly --outDir dist/types",
     "build:demo": "BUILD_DEMO=true vite build",
     "lint": "eslint .",
     "test": "vitest run",
