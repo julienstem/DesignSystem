@@ -1,13 +1,23 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import dts from "vite-plugin-dts";
-import { resolve } from "path";
+import { fileURLToPath, URL } from "node:url";
 
 const isDemo = process.env.BUILD_DEMO === "true";
 
 export default defineConfig({
   base: isDemo ? "/DesignSystem/" : "/",
-  plugins: [react(), !isDemo && dts({ include: ["src/lib"] })].filter(Boolean),
+  plugins: [
+    react(),
+    !isDemo &&
+      dts({
+        entryRoot: "src/lib",
+        include: ["src/lib"],
+        outDir: "dist",
+        insertTypesEntry: true,
+        rollupTypes: true,
+      }),
+  ].filter(Boolean),
   build: isDemo
     ? {
         outDir: "dist-demo",
@@ -17,7 +27,7 @@ export default defineConfig({
         outDir: "dist",
         emptyOutDir: true,
         lib: {
-          entry: resolve(__dirname, "src/lib/index.ts"),
+          entry: fileURLToPath(new URL("./src/lib/index.ts", import.meta.url)),
           name: "DesignSystem",
           formats: ["es", "umd"],
           fileName: (format) => `designsystem.${format}.js`,
@@ -32,4 +42,9 @@ export default defineConfig({
           },
         },
       },
+  resolve: {
+    alias: {
+      "@": fileURLToPath(new URL("./src", import.meta.url)),
+    },
+  },
 });
