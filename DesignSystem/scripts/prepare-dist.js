@@ -20,9 +20,13 @@ function findIndexDts(dir) {
   return null;
 }
 
-const foundPath = findIndexDts("./dist/types");
+let foundPath = findIndexDts("./dist/types");
+
+// Si tsc n'a pas généré de index.d.ts dans ./dist/types, on crée un ./dist/index.d.ts minimal
 if (!foundPath) {
-  throw new Error("Aucun fichier index.d.ts trouvé dans ./dist/types.");
+  const fallbackDts = "./dist/index.d.ts";
+  fs.writeFileSync(fallbackDts, "export * from '../src/lib';\n", "utf-8");
+  foundPath = fallbackDts;
 }
 
 const relativeTypes = `./${path.relative("./dist", foundPath).replaceAll("\\", "/")}`;

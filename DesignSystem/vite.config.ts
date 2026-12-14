@@ -13,7 +13,7 @@ export default defineConfig({
       dts({
         entryRoot: "src/lib",
         include: ["src/lib"],
-        outDir: "dist",
+        outDir: "dist/types",
         tsconfigPath: "./tsconfig.app.json",
       }),
   ].filter(Boolean),
