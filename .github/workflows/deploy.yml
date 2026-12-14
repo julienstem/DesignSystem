@@ -31,6 +31,8 @@ jobs:
 
       - name: Lint
         run: npm run lint
+      - name: Prepare dist package.json
+        run: npm run prepare:dist
 
       - name: Build library
         run: npm run build

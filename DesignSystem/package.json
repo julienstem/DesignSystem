@@ -20,7 +20,8 @@
     "build": "tsc -b && vite build",
     "build:demo": "BUILD_DEMO=true vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "test": "vitest run",
+    "prepare:dist": "node scripts/prepare-dist.js"
   },
   "peerDependencies": {
     "react": "^18.0.0 || ^19.0.0",
