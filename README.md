@@ -20,5 +20,5 @@ Une librairie de composants React modernes, accessibles et réutilisables, const
 Cette librairie est distribuée directement via GitHub grâce à une branche de build générée automatiquement à chaque mise à jour.
 
 ```bash
-npm install github:<ton-pseudo>/designsystem#build
+npm install github:julienstem/designsystem#build
 ```
